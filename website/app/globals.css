@@ -305,11 +305,3 @@ html:not(.dark) .dark img[alt="MDgo"] { filter:none; }
   .window { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% cover 40%; }
   @keyframes rise { from { transform:rotateX(16deg) scale(.95); } to { transform:none; } }
 } }
-/* Editor workspace: floating panels, preview as a lit sheet */
-.workspace { background:radial-gradient(70% 50% at 60% 0%,color-mix(in srgb,var(--foreground) 9%,transparent),transparent 70%),var(--secondary); }
-.workspace > div:first-child { background:transparent; }
-@media (min-width:768px) {
-  .workspace [class*="md:w-64"] { margin:0 0 12px 12px; height:calc(100% - 12px); border:1px solid var(--border); border-radius:20px; overflow:hidden; background:var(--card); box-shadow:0 20px 50px -30px rgb(0 0 0/.5); }
-  .workspace [class*="md:w-64"] + div { margin:0 12px 12px; border:1px solid var(--border); border-radius:20px; background:var(--card); box-shadow:0 30px 70px -35px rgb(0 0 0/.55); }
-  .workspace .markdown-preview-page #markdown-preview { margin-block:32px 96px; border:1px solid var(--border); border-radius:16px; background:var(--background); box-shadow:0 30px 60px -30px rgb(0 0 0/.45); }
-}

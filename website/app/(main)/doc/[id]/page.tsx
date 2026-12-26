@@ -259,7 +259,7 @@ export default function DocumentPage() {
   }
 
   return (
-    <div className="workspace h-screen flex flex-col overflow-hidden relative">
+    <div className="h-screen flex flex-col overflow-hidden relative">
       {/* Focus mode: full-screen reading overlay */}
       {focusMode && (
         <div
