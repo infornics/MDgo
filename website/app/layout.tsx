@@ -5,21 +5,12 @@ import { ReactNode } from "react";
 import { ThemeProvider } from "@/containers";
 
 // styles
-import { Geist, Outfit } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 // fonts
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  display: "swap",
-  variable: "--font-outfit",
-});
-const geist = Geist({
-  subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  display: "swap",
-});
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 // metadata
 export const metadata: Metadata = {
@@ -46,7 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geist.className} ${outfit.variable}`}>
+      <body className={`${inter.className} ${inter.variable} ${mono.variable} antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

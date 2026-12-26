@@ -1,60 +1,62 @@
-import { FeatureCard } from "@/partials";
-import { Download, Globe, Layout, Lock, Share2, Zap } from "lucide-react";
+import { Check, FileDown, Link2 } from "lucide-react";
+import Reveal from "./Reveal";
+
+const card = "lit h-full overflow-hidden rounded-3xl p-8";
+const Head = ({ title, text }: { title: string; text: string }) => (
+  <>
+    <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>
+    <p className="mt-2 text-muted-foreground">{text}</p>
+  </>
+);
 
 export default function Features() {
   return (
-    <section id="features" className="py-32 px-6 max-w-7xl mx-auto relative">
-      <div className="absolute top-[10%] left-[-20%] w-[600px] h-[600px] bg-primary/5 blur-[150px] -z-10 rounded-full opacity-40 pointer-events-none" />
-
-      <div className="text-center space-y-6 mb-16 md:mb-24">
-        <p className="text-4xl md:text-6xl font-black tracking-tight font-outfit">
-          Built for <span className="text-primary">Professionals.</span>
-        </p>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto px-4">
-          Every tool you need to craft high-quality documents quickly, presented
-          in a clean, distraction-free interface.
-        </p>
+    <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-28">
+      <Reveal>
+        <h2 className="chrome-text mx-auto max-w-2xl text-center text-4xl md:text-6xl font-semibold tracking-[-0.035em]">
+          From first line to final page.
+        </h2>
+      </Reveal>
+      <div className="mt-16 grid gap-5 md:grid-cols-5">
+        <Reveal className="md:col-span-3">
+          <div className={card}>
+            <Head title="Sharing you control" text="Choose who can view and who can edit." />
+            <div className="mt-8 space-y-2">
+              {[["You", "Owner"], ["Collaborator", "Can edit"], ["Public link", "Can view"]].map(([who, role]) => (
+                <div key={who} className="flex items-center gap-3 rounded-2xl border bg-white/[0.04] p-3">
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground text-sm">
+                    {who === "Public link" ? <Link2 className="h-4 w-4" /> : who[0]}
+                  </span>
+                  {who}<span className="ml-auto text-sm text-muted-foreground">{role}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+        <Reveal className="md:col-span-2" delay={120}>
+          <div className={card}>
+            <Head title="PDF export" text="Your styling travels with the document." />
+            <div className="mx-auto mt-10 w-44 rotate-3 rounded-lg bg-white p-5 shadow-[0_30px_80px_-20px_rgb(255_255_255/0.35)]">
+              <div className="h-3 w-3/4 rounded bg-neutral-900" />
+              {[100, 85, 95, 60, 90, 70].map((n, i) => (
+                <div key={i} style={{ width: `${n}%` }} className="mt-3 h-1.5 rounded bg-neutral-300" />
+              ))}
+              <FileDown className="ml-auto mt-6 h-5 w-5 text-neutral-900" />
+            </div>
+          </div>
+        </Reveal>
+        <Reveal className="md:col-span-5">
+          <div className={`${card} flex flex-wrap items-center justify-between gap-6`}>
+            <div><Head title="Cloud sync" text="Documents are saved to your account, ready on your next device." /></div>
+            <span className="flex items-center gap-2 rounded-full border px-5 py-3"><Check className="h-4 w-4" />Saved</span>
+          </div>
+        </Reveal>
       </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Row 1: Real-time (Span 3 - Full Width) */}
-        <FeatureCard
-          icon={<Zap className="h-8 w-8 text-yellow-500" />}
-          title="Real-time Performance"
-          description="Experience zero-latency markdown rendering as you type. Our engine is optimized for speed, handling large documents with ease."
-          className="md:col-span-3"
-        />
-
-        {/* Row 2: Granular (1) + Optimized (1) + Cloud Sync (1) - 3 Small Cards */}
-        <FeatureCard
-          icon={<Share2 className="h-8 w-8 text-blue-500" />}
-          title="Granular Sharing"
-          description="Control who can view or edit your docs. Private links and direct collaborator access."
-        />
-        <FeatureCard
-          icon={<Download className="h-8 w-8 text-green-500" />}
-          title="Optimized Exports"
-          description="High-fidelity PDF generation that preserves your styling with incredibly small file sizes."
-        />
-        <FeatureCard
-          icon={<Lock className="h-8 w-8 text-red-500" />}
-          title="Cloud Sync"
-          description="Your documents are securely stored and synced across devices instantly."
-        />
-
-        {/* Row 3: Modern Themes (Span 2) + Public Hosting (Span 1) */}
-        <FeatureCard
-          icon={<Layout className="h-8 w-8 text-purple-500" />}
-          title="Modern Themes"
-          description="Switch between stunning metallic black and light modes designed for deep focus. Custom themes coming soon."
-          className="md:col-span-2"
-        />
-        <FeatureCard
-          icon={<Globe className="h-8 w-8 text-cyan-500" />}
-          title="Public Hosting"
-          description="Turn any document into a public web page with a single click."
-        />
-      </div>
+      <Reveal className="mt-28 text-center">
+        <span className="keycap scale-[2]">/</span>
+        <h2 className="chrome-text mt-12 text-4xl md:text-6xl font-semibold tracking-[-0.035em]">Free forever. No trackers.</h2>
+        <p className="mt-4 text-muted-foreground">Open source by Infornics, with the code on GitHub.</p>
+      </Reveal>
     </section>
   );
 }

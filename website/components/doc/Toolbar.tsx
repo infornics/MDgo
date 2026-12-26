@@ -97,7 +97,7 @@ export default function Toolbar() {
 
   return (
     <>
-      <div className="h-14 border-b bg-card/50 backdrop-blur-sm flex items-center justify-between px-4 gap-4">
+      <div className="h-14 border-b bg-background flex items-center justify-between px-4 gap-4">
         {/* Left side - Brand & File Name */}
         <div className="flex items-center gap-2 sm:gap-4 flex-1 overflow-hidden">
           <Button
@@ -132,15 +132,15 @@ export default function Toolbar() {
                 <div className="flex items-center gap-1.5 ml-1">
                   {isSaving ? (
                     <>
-                      <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse shrink-0" />
-                      <span className="text-[10px] text-muted-foreground font-medium animate-pulse uppercase tracking-wider hidden xs:inline">
+                      <div className="h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+                      <span className="text-[10px] text-muted-foreground font-medium hidden xs:inline">
                         Saving...
                       </span>
                     </>
                   ) : (
                     <>
                       <div className="h-1.5 w-1.5 rounded-full bg-green-500/50 shrink-0" />
-                      <span className="text-[10px] text-muted-foreground/60 font-medium uppercase tracking-wider hidden xs:inline">
+                      <span className="text-[10px] text-muted-foreground/60 font-medium hidden xs:inline">
                         Saved
                       </span>
                     </>
@@ -223,7 +223,7 @@ export default function Toolbar() {
         {/* Right side - Actions */}
         <div className="flex items-center justify-end gap-1 flex-1">
           {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-1 fixed bottom-5 left-1/2 md:left-[calc(50%+8rem)] -translate-x-1/2 z-20 rounded-2xl border bg-popover p-1.5 shadow-lg">
             <Button
               variant="ghost"
               size="sm"

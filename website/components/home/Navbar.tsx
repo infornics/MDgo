@@ -1,4 +1,3 @@
-import { ThemeToggle } from "@/components/doc";
 import { Button } from "@/components/ui/button";
 import { icons } from "@/public/icons";
 import {
@@ -35,7 +34,7 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-4">
-            <ThemeToggle />
+            
             <Link href="/doc">
               <Button
                 variant="outline"

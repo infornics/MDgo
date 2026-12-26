@@ -1,21 +1,13 @@
-import { Features, Footer, Hero, InfornicsOSS, Navbar, Stats } from "@/components/home";
+import { Features, Footer, Hero, Navbar } from "@/components/home";
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/30 overflow-x-hidden">
-      
+    <div className="dark min-h-screen bg-background text-foreground">
       <Navbar />
-
-      <Hero />
-
-      <Stats />
-      
-
-      <Features />
-      
-
-      <InfornicsOSS />
-      
+      <main>
+        <Hero />
+        <Features />
+      </main>
       <Footer />
     </div>
   );
