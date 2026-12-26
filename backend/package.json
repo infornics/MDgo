@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "nodemon",
     "start": "node build/index.js",
-    "build": "npm i && tsc"
+    "build": "pnpm i && tsc"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
