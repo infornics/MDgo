@@ -62,7 +62,7 @@ export default function Hero() {
               onFocus={() => { setTyping(false); }}
               onChange={(e) => setSource(e.target.value)}
               spellCheck={false}
-              className="h-64 md:h-[30rem] resize-none border-b md:border-b-0 md:border-r bg-transparent p-7 font-mono text-sm leading-7 text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              className="h-64 md:h-[30rem] resize-none border-b md:border-b-0 md:border-r bg-transparent p-7 font-mono text-sm leading-7 text-muted-foreground outline-none caret-white transition-colors focus:bg-white/[0.035] focus:text-foreground"
             />
             <div className="bg-white/[0.03] h-80 md:h-[30rem] overflow-auto p-8">
               <div id="markdown-preview" dangerouslySetInnerHTML={{ __html: parseMarkdown(source) }} />
