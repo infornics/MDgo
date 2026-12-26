@@ -446,6 +446,130 @@
     transform: scale(0.97) !important;
   }
 
+  div#markdown-preview .code-copy-button:disabled {
+    opacity: 0.45 !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+  }
+
+  /* Mermaid diagram blocks */
+  div#markdown-preview .mermaid-block-header {
+    gap: 0.75rem !important;
+    flex-wrap: wrap !important;
+  }
+
+  div#markdown-preview .mermaid-header-left,
+  div#markdown-preview .mermaid-header-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+  }
+
+  div#markdown-preview .mermaid-view-tabs {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 2px !important;
+    border-radius: 8px !important;
+    background: rgba(0, 0, 0, 0.06) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .dark div#markdown-preview .mermaid-view-tabs {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  div#markdown-preview .mermaid-view-toggle {
+    font-size: 0.7rem !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    padding: 0.3rem 0.6rem !important;
+    border-radius: 6px !important;
+    color: var(--muted-foreground) !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer !important;
+  }
+
+  div#markdown-preview .mermaid-view-toggle:hover {
+    color: var(--foreground) !important;
+  }
+
+  div#markdown-preview .mermaid-view-toggle.is-active {
+    color: var(--foreground) !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .dark div#markdown-preview .mermaid-view-toggle.is-active {
+    background: rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  div#markdown-preview .mermaid-block-container[data-view="diagram"] .mermaid-code-view {
+    display: none !important;
+  }
+
+  div#markdown-preview .mermaid-block-container[data-view="code"] .mermaid-diagram-view {
+    display: none !important;
+  }
+
+  div#markdown-preview .mermaid-diagram-view {
+    padding: 1.5rem 1.25rem !important;
+    overflow-x: auto !important;
+  }
+
+  div#markdown-preview .mermaid-diagram {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    min-height: 4rem !important;
+    width: 100% !important;
+  }
+
+  div#markdown-preview .mermaid-diagram svg {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  div#markdown-preview .mermaid-loading {
+    font-size: 0.85rem !important;
+    color: var(--muted-foreground) !important;
+    padding: 0.75rem 0 !important;
+  }
+
+  div#markdown-preview .mermaid-error {
+    width: 100% !important;
+    padding: 0.9rem 1rem !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(239, 68, 68, 0.35) !important;
+    background: rgba(239, 68, 68, 0.08) !important;
+    color: #b91c1c !important;
+    font-size: 0.85rem !important;
+    line-height: 1.5 !important;
+  }
+
+  .dark div#markdown-preview .mermaid-error {
+    border-color: rgba(248, 113, 113, 0.35) !important;
+    background: rgba(239, 68, 68, 0.12) !important;
+    color: #fca5a5 !important;
+  }
+
+  div#markdown-preview .mermaid-error-title {
+    font-weight: 600 !important;
+    margin-bottom: 0.25rem !important;
+  }
+
+  div#markdown-preview .mermaid-error-message {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas,
+      "Liberation Mono", Menlo, monospace !important;
+    font-size: 0.78rem !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    opacity: 0.9 !important;
+  }
+
   div#markdown-preview code {
     font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas,
       "Liberation Mono", Menlo, monospace !important;

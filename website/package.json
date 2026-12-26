@@ -29,6 +29,7 @@
     "lucide-react": "^0.562.0",
     "marked": "^17.0.1",
     "marked-highlight": "^2.2.3",
+    "mermaid": "^13.0.0",
     "morphdom": "^2.7.8",
     "next": "16.1.1",
     "next-themes": "^0.4.6",

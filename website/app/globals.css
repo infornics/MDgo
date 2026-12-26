@@ -172,7 +172,8 @@ select,
 }
 
 #markdown-preview a,
-#markdown-preview .code-copy-button {
+#markdown-preview .code-copy-button,
+#markdown-preview .mermaid-view-toggle {
   transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease !important;
 }
 

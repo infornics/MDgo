@@ -1,6 +1,7 @@
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import { PDFOptions } from "@/types/editor";
+import { renderMermaidDiagrams } from "@/lib/mermaid";
 
 /**
  * Generate PDF from HTML content
@@ -56,8 +57,26 @@ export async function generatePDF(
           /* Hide UI elements not meant for PDF */
           .code-copy-button, 
           .code-block-header button,
-          .copy-button { 
+          .copy-button,
+          .mermaid-view-tabs,
+          .mermaid-header-actions { 
             display: none !important; 
+          }
+
+          .mermaid-block-container[data-view="diagram"] .mermaid-code-view {
+            display: none !important;
+          }
+          .mermaid-diagram-view {
+            padding: 1.25rem;
+          }
+          .mermaid-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          }
+          .mermaid-diagram svg {
+            max-width: 100%;
+            height: auto;
           }
 
           /* Match Markdown CSS */
@@ -187,6 +206,9 @@ export async function generatePDF(
 
     const preview = doc.getElementById("markdown-preview");
     if (!preview) throw new Error("Preview element not found");
+
+    // Render any Mermaid diagrams in light mode for PDF capture
+    await renderMermaidDiagrams(preview, { isDark: false });
 
     // Optimized for size: scale 1.5 instead of 2.0
     const canvas = await html2canvas(preview, {

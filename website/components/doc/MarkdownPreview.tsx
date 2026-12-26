@@ -3,7 +3,13 @@
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useEditor } from "@/contexts/editor-context";
 import { parseMarkdown } from "@/lib/markdown";
+import {
+  downloadMermaidSvg,
+  renderMermaidDiagrams,
+  setMermaidBlockView,
+} from "@/lib/mermaid";
 import morphdom from "morphdom";
+import { useTheme } from "next-themes";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { toast } from "sonner";
 
@@ -19,8 +25,10 @@ export default function MarkdownPreview({
   readingMode = false,
 }: MarkdownPreviewProps = {}) {
   const { currentFile, mode } = useEditor();
+  const { resolvedTheme } = useTheme();
   const previewRef = useRef<HTMLDivElement>(null);
   const content = currentFile?.content || "";
+  const isDark = resolvedTheme === "dark";
 
   const html = useMemo(() => {
     if (!content) return "";
@@ -33,13 +41,74 @@ export default function MarkdownPreview({
     temp.innerHTML = html;
     morphdom(previewRef.current, temp, {
       childrenOnly: true,
+      onBeforeElUpdated(fromEl, toEl) {
+        if (
+          fromEl instanceof HTMLElement &&
+          toEl instanceof HTMLElement &&
+          fromEl.classList.contains("mermaid-block-container") &&
+          toEl.classList.contains("mermaid-block-container") &&
+          fromEl.getAttribute("data-mermaid-source") ===
+            toEl.getAttribute("data-mermaid-source") &&
+          (fromEl.getAttribute("data-mermaid-rendered") === "true" ||
+            fromEl.getAttribute("data-mermaid-rendered") === "error")
+        ) {
+          return false;
+        }
+        return true;
+      },
     });
   }, [html]);
 
   useEffect(() => {
-    const handleCopy = (e: MouseEvent) => {
+    const container = previewRef.current;
+    if (!container) return;
+
+    let cancelled = false;
+    void renderMermaidDiagrams(container, {
+      isDark,
+      isCancelled: () => cancelled,
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [html, isDark, mode, forceShow]);
+
+  useEffect(() => {
+    const handleClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      const button = target.closest(".code-copy-button") as HTMLButtonElement;
+
+      const viewToggle = target.closest(
+        ".mermaid-view-toggle"
+      ) as HTMLButtonElement | null;
+      if (viewToggle) {
+        const block = viewToggle.closest(
+          ".mermaid-block-container"
+        ) as HTMLElement | null;
+        const nextView = viewToggle.getAttribute("data-target-view");
+        if (block && (nextView === "diagram" || nextView === "code")) {
+          setMermaidBlockView(block, nextView);
+        }
+        return;
+      }
+
+      const downloadBtn = target.closest(
+        ".mermaid-download-btn"
+      ) as HTMLButtonElement | null;
+      if (downloadBtn) {
+        if (downloadBtn.disabled) return;
+        const block = downloadBtn.closest(
+          ".mermaid-block-container"
+        ) as HTMLElement | null;
+        if (block && downloadMermaidSvg(block)) {
+          toast.success("SVG downloaded", { duration: 2000 });
+        }
+        return;
+      }
+
+      const button = target.closest(
+        ".code-copy-button"
+      ) as HTMLButtonElement | null;
       if (!button) return;
 
       const code = button.getAttribute("data-code");
@@ -63,12 +132,12 @@ export default function MarkdownPreview({
 
     const container = previewRef.current;
     if (container) {
-      container.addEventListener("click", handleCopy);
+      container.addEventListener("click", handleClick);
     }
 
     return () => {
       if (container) {
-        container.removeEventListener("click", handleCopy);
+        container.removeEventListener("click", handleClick);
       }
     };
   }, []);
